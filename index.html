@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#111827" />
+  <meta name="description" content="StrongFit personal workout tracker" />
+  <title>StrongFit</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="app-header">
+    <div><p class="eyebrow">SEAN'S PROGRAM</p><h1>StrongFit</h1></div>
+    <button id="installButton" class="secondary-button hidden">Install</button>
+  </header>
+
+  <main>
+    <section id="workoutView" class="view active" aria-labelledby="workoutTab">
+      <div id="homeCard" class="card home-card"></div>
+      <div class="card controls-card">
+        <label>Phase<select id="phaseSelect"></select></label>
+        <label>Workout<select id="daySelect"></select></label>
+        <label>Date<input id="workoutDate" type="date" /></label>
+      </div>
+      <div id="coachCard" class="card coach-card"></div>
+      <div id="warmupCard" class="card warmup-card"></div>
+      <div id="workoutSummary" class="workout-summary"></div>
+      <div id="exerciseList" class="exercise-list"></div>
+      <div class="card session-notes-card">
+        <label>Session notes<textarea id="sessionNotes" rows="3" placeholder="Energy, pain, technique cues, anything worth remembering..."></textarea></label>
+      </div>
+      <div class="sticky-actions"><button id="finishWorkoutButton" class="primary-button">Finish Workout</button></div>
+    </section>
+
+    <section id="historyView" class="view" aria-labelledby="historyTab">
+      <div class="section-heading"><div><p class="eyebrow">YOUR TRAINING</p><h2>Workout History</h2></div><button id="exportButton" class="secondary-button">Export</button></div>
+      <div id="historyStats" class="stat-grid"></div>
+      <div id="historyList" class="history-list"></div>
+    </section>
+
+    <section id="progressView" class="view" aria-labelledby="progressTab">
+      <div class="section-heading"><div><p class="eyebrow">MEASUREMENTS & PRS</p><h2>Progress</h2></div></div>
+      <form id="progressForm" class="card progress-form">
+        <label>Date<input id="progressDate" type="date" required /></label>
+        <label>Bodyweight (lb)<input id="bodyweight" type="number" step="0.1" min="0" /></label>
+        <label>Bench 1RM<input id="bench1rm" type="number" step="1" min="0" /></label>
+        <label>Squat 1RM<input id="squat1rm" type="number" step="1" min="0" /></label>
+        <label>Deadlift 1RM<input id="deadlift1rm" type="number" step="1" min="0" /></label>
+        <label>Pull-up max reps<input id="pullups" type="number" step="1" min="0" /></label>
+        <label class="full-width">Notes<textarea id="progressNotes" rows="2"></textarea></label>
+        <button class="primary-button full-width" type="submit">Save Progress Entry</button>
+      </form>
+      <div id="progressStats" class="stat-grid"></div>
+      <div class="card chart-card"><div class="chart-title">Bodyweight trend</div><canvas id="bodyweightChart" height="180"></canvas></div>
+      <div id="progressList" class="history-list"></div>
+    </section>
+  </main>
+
+  <aside id="timerBar" class="timer-bar hidden" aria-live="polite">
+    <div><div class="timer-label">REST TIMER</div><div id="timerExercise" class="timer-exercise"></div></div>
+    <div id="timerDisplay" class="timer-display">1:30</div>
+    <div class="timer-actions"><button id="timerMinus" class="timer-button">−15</button><button id="timerStop" class="timer-button">Skip</button><button id="timerPlus" class="timer-button">+15</button></div>
+  </aside>
+
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <button id="workoutTab" class="nav-button active" data-view="workoutView"><span>🏋️</span>Workout</button>
+    <button id="historyTab" class="nav-button" data-view="historyView"><span>🗓️</span>History</button>
+    <button id="progressTab" class="nav-button" data-view="progressView"><span>📈</span>Progress</button>
+  </nav>
+
+  <dialog id="messageDialog"><h3 id="dialogTitle"></h3><div id="dialogMessage"></div><button id="closeDialog" class="primary-button">Done</button></dialog>
+  <script src="app.js" defer></script>
+</body>
+</html>

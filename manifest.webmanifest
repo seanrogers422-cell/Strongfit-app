@@ -1,0 +1,12 @@
+{
+  "name": "StrongFit Workout Tracker",
+  "short_name": "StrongFit",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#111827",
+  "description": "Track Sean's StrongFit workouts, weights, sets, reps, and PRs.",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
